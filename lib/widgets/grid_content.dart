@@ -6,10 +6,13 @@ class GridContent extends StatelessWidget {
     super.key,
     required this.gridIcon,
     required this.gridLabel,
+    this.onTaps = const [],
   });
 
   final List<Widget> gridIcon;
   final List<String> gridLabel;
+  // onTaps[i] runs when cell i is tapped. Cells without an entry do nothing.
+  final List<VoidCallback?> onTaps;
 
   @override
   Widget build(BuildContext context) {
@@ -24,32 +27,35 @@ class GridContent extends StatelessWidget {
       ),
       itemCount: 8,
       itemBuilder: (context, index) {
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
+        final onTap = index < onTaps.length ? onTaps[index] : null;
+        return Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          child: InkWell(
             borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              gridIcon[index],
-              const SizedBox(
-                height: 5,
-              ),
-              Text(
-                gridLabel[index],
-                maxLines: 3,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.black,
-                  overflow: TextOverflow.ellipsis,
-                  fontSize: 12,
-                  letterSpacing: 0.5,
-                  fontWeight: FontWeight.w500,
-                  height: 0,
+            onTap: onTap,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                gridIcon[index],
+                const SizedBox(
+                  height: 5,
                 ),
-              ),
-            ],
+                Text(
+                  gridLabel[index],
+                  maxLines: 3,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    overflow: TextOverflow.ellipsis,
+                    fontSize: 12,
+                    letterSpacing: 0.5,
+                    fontWeight: FontWeight.w500,
+                    height: 0,
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -65,7 +71,7 @@ class GridIcons extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContextcontext) {
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: icon == Icons.ad_units_outlined
