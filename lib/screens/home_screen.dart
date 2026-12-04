@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:marquee/marquee.dart';
 import 'package:telebirrbybr7/constants.dart';
+import 'package:telebirrbybr7/screens/send_money_screen.dart';
 import 'package:telebirrbybr7/widgets/balance_info.dart';
 import 'package:telebirrbybr7/widgets/grid_content.dart';
 import 'package:telebirrbybr7/widgets/notification_area.dart';
@@ -126,6 +127,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     GridContent(
                       gridIcon: topGridIcon,
                       gridLabel: topGridLabel,
+                      onTaps: [
+                        // 0 = Send Money
+                        () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SendMoneyScreen(),
+                              ),
+                            ),
+                      ],
                     ),
                     const SizedBox(
                       height: 15,
